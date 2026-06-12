@@ -1,0 +1,38 @@
+stocks = {
+    "AAPL": 180,
+    "TSLA": 250,
+    "GOOG": 140,
+    "MSFT": 320,
+    "AMZN": 150
+}
+
+portfolio = {}
+total = 0
+
+print("=" * 50)
+print("STOCK PORTFOLIO TRACKER")
+print("=" * 50)
+
+n = int(input("Enter number of stocks: "))
+
+for i in range(n):
+    stock = input(f"\nEnter stock symbol #{i+1}: ").upper()
+
+    if stock not in stocks:
+        print("Stock not available.")
+        continue
+
+    qty = int(input("Enter quantity: "))
+    portfolio[stock] = portfolio.get(stock, 0) + qty
+
+print("\nPORTFOLIO SUMMARY")
+print("-" * 50)
+print(f"{'Stock':<10}{'Qty':<10}{'Price':<10}{'Value':<10}")
+
+for stock, qty in portfolio.items():
+    value = qty * stocks[stock]
+    total += value
+    print(f"{stock:<10}{qty:<10}{stocks[stock]:<10}{value:<10}")
+
+print("-" * 50)
+print("Total Investment Value: $", total)
